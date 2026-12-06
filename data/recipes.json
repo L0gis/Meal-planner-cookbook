@@ -1,0 +1,163 @@
+[
+  {
+    "slug": "chilli-con-carne",
+    "title": "Chilli con carne",
+    "emoji": "🌶️",
+    "description": "Hearty beef & pork chilli with rice. Double batch so 2 portions go into Hayley's lunches.",
+    "servings": 4,
+    "time_minutes": 35,
+    "ingredients": [
+      { "item": "Beef & pork mince", "qty": "550g" },
+      { "item": "Onion, finely chopped", "qty": "1" },
+      { "item": "Garlic cloves, crushed", "qty": "2" },
+      { "item": "Carrot, grated", "qty": "1" },
+      { "item": "Pepper, diced", "qty": "1" },
+      { "item": "Mutti chopped tomatoes", "qty": "1 x 400g tin" },
+      { "item": "Red kidney beans, drained", "qty": "1 x 400g tin" },
+      { "item": "Tomato purée", "qty": "1 tbsp" },
+      { "item": "Beef stock cube", "qty": "1" },
+      { "item": "Chilli powder", "qty": "1 tsp" },
+      { "item": "Ground cumin", "qty": "1 tsp" },
+      { "item": "Smoked paprika", "qty": "1 tsp" },
+      { "item": "Long grain rice", "qty": "300g" },
+      { "item": "Oil", "qty": "1 tbsp" }
+    ],
+    "steps": [
+      { "text": "Heat the oil in a large pan over a medium-high heat. Add the mince and brown it, breaking it up, for about 5 minutes.", "timer_seconds": 300 },
+      { "text": "Add the onion, garlic, carrot and pepper. Cook for 5 minutes until softened." , "timer_seconds": 300 },
+      { "text": "Stir in the chilli powder, cumin, smoked paprika and tomato purée. Cook for 1 minute.", "timer_seconds": 60 },
+      { "text": "Add the chopped tomatoes, crumble in the stock cube and add half a tin of water. Bring to a simmer." },
+      { "text": "Put the rice on to cook following the packet instructions." },
+      { "text": "Stir in the kidney beans and simmer the chilli for 15 minutes, stirring now and then, until thick.", "timer_seconds": 900 },
+      { "text": "Season to taste. Serve 2 portions with rice. Let the other 2 cool, then put them in tubs in the fridge for Hayley's Monday and Tuesday lunches." }
+    ],
+    "notes": ["Double batch: 2 portions for dinner, 2 for Hayley's Mon & Tue work lunches (she can microwave at work)."]
+  },
+  {
+    "slug": "chicken-stir-fry",
+    "title": "Chicken & veg stir fry",
+    "emoji": "🥢",
+    "description": "Quick hoisin & garlic chicken stir fry with egg noodles, made with the Blue Dragon meal-deal kit.",
+    "servings": 2,
+    "time_minutes": 15,
+    "ingredients": [
+      { "item": "Blue Dragon diced chicken breast for stir fry", "qty": "350g" },
+      { "item": "Blue Dragon family pack stir fry vegetables", "qty": "570g" },
+      { "item": "Blue Dragon medium egg noodles", "qty": "2 nests" },
+      { "item": "Blue Dragon mild hoisin & garlic stir fry sauce", "qty": "120g pouch" },
+      { "item": "Oil", "qty": "1 tbsp" }
+    ],
+    "steps": [
+      { "text": "Put the kettle on. Cook the noodles in boiling water for 4 minutes, then drain.", "timer_seconds": 240 },
+      { "text": "Meanwhile, heat the oil in a wok or large frying pan over a high heat. Stir fry the chicken for 5–6 minutes until cooked through with no pink.", "timer_seconds": 330 },
+      { "text": "Add the stir fry veg and toss for 2–3 minutes until just tender.", "timer_seconds": 180 },
+      { "text": "Add the drained noodles and the sauce. Toss for 1–2 minutes until everything is coated and hot.", "timer_seconds": 90 },
+      { "text": "Serve straight away." }
+    ],
+    "notes": []
+  },
+  {
+    "slug": "creamy-chicken-mushroom-pasta",
+    "title": "Creamy chicken & mushroom pasta",
+    "emoji": "🍝",
+    "description": "Creamy chicken, mushroom and broccoli pasta. Double batch so 2 portions go into Hayley's lunches.",
+    "servings": 4,
+    "time_minutes": 30,
+    "ingredients": [
+      { "item": "Chicken breast fillets, diced", "qty": "400g" },
+      { "item": "Closed cup mushrooms, sliced", "qty": "250g" },
+      { "item": "Broccoli, cut into small florets", "qty": "375g" },
+      { "item": "Onion, finely chopped", "qty": "1" },
+      { "item": "Garlic cloves, crushed", "qty": "2" },
+      { "item": "Reduced fat crème fraîche", "qty": "200ml (save the rest of the 300ml tub for fajitas)" },
+      { "item": "Chicken stock cube", "qty": "1, dissolved in 150ml boiling water" },
+      { "item": "Pasta (penne or fusilli)", "qty": "300g" },
+      { "item": "Dried mixed herbs", "qty": "1 tsp" },
+      { "item": "Oil", "qty": "1 tbsp" },
+      { "item": "Salt & black pepper", "qty": "to taste" }
+    ],
+    "steps": [
+      { "text": "Bring a large pan of salted water to the boil and cook the pasta following the packet (about 10–11 minutes). Add the broccoli for the last 3 minutes.", "timer_seconds": 660 },
+      { "text": "Meanwhile, heat the oil in a large frying pan over a medium-high heat. Fry the chicken for 6–7 minutes until golden and cooked through.", "timer_seconds": 390 },
+      { "text": "Add the onion, garlic and mushrooms. Cook for 5 minutes until the mushrooms are soft.", "timer_seconds": 300 },
+      { "text": "Pour in the stock and add the herbs. Bubble for 2 minutes.", "timer_seconds": 120 },
+      { "text": "Turn the heat to low and stir in the crème fraîche. Season with salt and pepper." },
+      { "text": "Drain the pasta and broccoli, saving a splash of the cooking water. Stir them into the sauce, loosening it with the pasta water if needed." },
+      { "text": "Serve 2 portions. Let the other 2 cool, then put them in tubs in the fridge for Hayley's Thursday and Friday lunches." }
+    ],
+    "notes": ["Double batch: 2 portions for dinner, 2 for Hayley's Thu & Fri work lunches.", "Keep about 100ml of crème fraîche back for Friday's fajitas."]
+  },
+  {
+    "slug": "girl-dinner",
+    "title": "Girl dinner: ravioli with mascarpone sauce",
+    "emoji": "💅",
+    "description": "Hayley's easy night: fresh ravioli in a tomato & mascarpone sauce.",
+    "servings": 1,
+    "time_minutes": 10,
+    "ingredients": [
+      { "item": "Fresh filled ravioli", "qty": "250g pack" },
+      { "item": "Tomato & mascarpone pasta sauce", "qty": "about half a jar" },
+      { "item": "Grated parmesan (optional)", "qty": "to serve" }
+    ],
+    "steps": [
+      { "text": "Bring a pan of salted water to the boil. Cook the ravioli for about 3 minutes (check the packet).", "timer_seconds": 180 },
+      { "text": "Meanwhile, warm the sauce in a small pan over a low heat." },
+      { "text": "Drain the ravioli, toss in the sauce and top with parmesan." }
+    ],
+    "notes": ["Hayley only: Lewis is out on Thursday."]
+  },
+  {
+    "slug": "chicken-fajitas",
+    "title": "Chicken fajitas",
+    "emoji": "🌯",
+    "description": "Smoky chicken and pepper fajitas in Mission wraps.",
+    "servings": 2,
+    "time_minutes": 25,
+    "ingredients": [
+      { "item": "Chicken breast fillets, cut into strips", "qty": "400g" },
+      { "item": "Peppers, sliced", "qty": "2" },
+      { "item": "Onion, sliced", "qty": "1" },
+      { "item": "Smoked paprika", "qty": "2 tsp" },
+      { "item": "Ground cumin", "qty": "1 tsp" },
+      { "item": "Garlic granules", "qty": "1 tsp" },
+      { "item": "Chilli powder", "qty": "½ tsp" },
+      { "item": "Oil", "qty": "1 tbsp" },
+      { "item": "Mission Original tortilla wraps", "qty": "6" },
+      { "item": "Cathedral City cheddar, grated", "qty": "50g" },
+      { "item": "Leftover crème fraîche", "qty": "about 100ml" }
+    ],
+    "steps": [
+      { "text": "Toss the chicken with the paprika, cumin, garlic granules, chilli powder and a pinch of salt." },
+      { "text": "Heat the oil in a large frying pan over a high heat. Cook the chicken for 6–7 minutes until browned and cooked through. Tip it onto a plate.", "timer_seconds": 390 },
+      { "text": "In the same pan, cook the peppers and onion for 5 minutes until softened and a little charred.", "timer_seconds": 300 },
+      { "text": "Return the chicken to the pan and toss together for 1 minute.", "timer_seconds": 60 },
+      { "text": "Warm the wraps in the microwave for 20 seconds or in a dry pan.", "timer_seconds": 20 },
+      { "text": "Serve with the cheese and crème fraîche so everyone can build their own." }
+    ],
+    "notes": ["If the chicken was frozen, defrost it in the fridge from Thursday morning."]
+  },
+  {
+    "slug": "gammon-egg-chips",
+    "title": "Gammon, egg & chips",
+    "emoji": "🍳",
+    "description": "British classic: gammon steaks, fried eggs, oven chips and baked beans.",
+    "servings": 2,
+    "time_minutes": 30,
+    "ingredients": [
+      { "item": "Unsmoked gammon steaks", "qty": "2 (2 x 200g pack)" },
+      { "item": "Eggs", "qty": "2" },
+      { "item": "Frozen oven chips", "qty": "about 400g" },
+      { "item": "Baked beans", "qty": "1 x 415g tin" },
+      { "item": "Oil", "qty": "1 tbsp" }
+    ],
+    "steps": [
+      { "text": "Heat the oven to 220°C (200°C fan). Spread the chips on a tray and bake for about 25 minutes, turning halfway (check the packet).", "timer_seconds": 1500 },
+      { "text": "With about 12 minutes left on the chips, snip the fat on the gammon steaks every few cm so they don't curl." },
+      { "text": "Heat half the oil in a frying pan over a medium-high heat. Cook the gammon for 4 minutes each side until cooked through. Rest it on a plate.", "timer_seconds": 480 },
+      { "text": "Warm the beans in a small pan or the microwave." },
+      { "text": "Add the rest of the oil to the frying pan and fry the eggs for 2–3 minutes until the whites are set.", "timer_seconds": 150 },
+      { "text": "Plate up the gammon, eggs, chips and beans." }
+    ],
+    "notes": []
+  }
+]
