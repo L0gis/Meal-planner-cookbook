@@ -363,3 +363,9 @@ body.cooking .site-header { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Previous / next week links */
+.week-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 20px 0 0; flex-wrap: wrap; }
+.page-title + .week-nav { margin: 0 0 16px; }
+.eyebrow + .page-title { margin-top: 0; }
+p.eyebrow { margin: 0 0 4px; }

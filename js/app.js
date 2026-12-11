@@ -1,4 +1,4 @@
-// Router + page rendering. Data comes from data/recipes.json and data/plan.json.
+// Router + page rendering. Data comes from data/recipes.json and data/weeks/<sunday>.json.
 import {
   esc, hue, formatMinutes, formatDuration, setWeekKey,
   ingredientListHTML, tickCountHTML, clearTicks,
@@ -6,10 +6,12 @@ import {
 import { enterCook, leaveCook, initTimers } from './cook-mode.js';
 
 const app = document.getElementById('app');
-const state = { recipes: [], bySlug: new Map(), plan: null };
+// plan = the week containing today (null if not planned yet); weeks caches every week file fetched.
+const state = { recipes: [], bySlug: new Map(), plan: null, today: null, weeks: new Map() };
 let currentRoute = null;
 let previousRoute = null;
 let lastListRoute = 'home'; // where a recipe page's back link should go
+let renderToken = 0;          // ignores slow week loads after the user has moved on
 
 /* ---------------- Data ---------------- */
 
@@ -20,26 +22,57 @@ async function loadJSON(path) {
   catch (err) { throw new Error(`${path} is not valid JSON (${err.message}). Check for a missing comma or quote.`); }
 }
 
+/** Load data/weeks/<sunday>.json. Resolves to null when that week hasn't been planned yet. */
+function loadWeek(sunday) {
+  if (!state.weeks.has(sunday)) {
+    const path = `data/weeks/${sunday}.json`;
+    const p = fetch(path, { cache: 'no-cache' }).then(async (res) => {
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+      let plan;
+      try { plan = await res.json(); }
+      catch (err) { throw new Error(`${path} is not valid JSON (${err.message}). Check for a missing comma or quote.`); }
+      plan.days = [...(plan.days ?? [])].sort((a, b) => a.date.localeCompare(b.date));
+      return plan;
+    }).catch((err) => { state.weeks.delete(sunday); throw err; });
+    state.weeks.set(sunday, p);
+  }
+  return state.weeks.get(sunday);
+}
+
+/** Point "today" and "this week" at the current date. Re-run when the date rolls over. */
+async function syncToday() {
+  state.today = todayISO();
+  const sunday = sundayOf(state.today);
+  state.plan = await loadWeek(sunday);
+  setWeekKey(sunday); // ingredient ticks reset each week
+}
+
 async function loadData() {
-  const [recipes, plan] = await Promise.all([loadJSON('data/recipes.json'), loadJSON('data/plan.json')]);
+  const recipes = await loadJSON('data/recipes.json');
   state.recipes = Array.isArray(recipes) ? recipes : [];
   state.bySlug = new Map(state.recipes.map((r) => [r.slug, r]));
-  state.plan = plan ?? { days: [] };
-  state.plan.days = [...(state.plan.days ?? [])].sort((a, b) => a.date.localeCompare(b.date));
-  setWeekKey(state.plan.week_of);
+  await syncToday();
 }
 
 /* ---------------- Dates ---------------- */
 
-function todayISO() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
+const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const todayISO = () => isoOf(new Date());
 
 function parseISO(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(y, m - 1, d); // local midnight, avoids UTC off-by-one
 }
+
+function addDays(iso, n) {
+  const d = parseISO(iso);
+  d.setDate(d.getDate() + n);
+  return isoOf(d);
+}
+
+/** Weeks run Sunday to Saturday; a week is identified by its Sunday. */
+const sundayOf = (iso) => addDays(iso, -parseISO(iso).getDay());
 
 const fmt = (iso, opts) => parseISO(iso).toLocaleDateString('en-GB', opts);
 
@@ -80,14 +113,42 @@ function dayExtrasHTML(day) {
 
 /* ---------------- Pages ---------------- */
 
-function renderHome() {
-  const { plan } = state;
-  const today = todayISO();
+async function renderWeek(sunday) {
+  const token = ++renderToken;
+  const [plan, prevPlan, nextPlan] = await Promise.all(
+    [sunday, addDays(sunday, -7), addDays(sunday, 7)].map((w) => loadWeek(w).catch(() => null)),
+  );
+  if (token !== renderToken) return; // the user has already navigated elsewhere
+
+  const today = state.today;
+  const thisSunday = sundayOf(today);
+  const relative = sunday === thisSunday ? 'This week'
+    : sunday === addDays(thisSunday, 7) ? 'Next week'
+    : sunday === addDays(thisSunday, -7) ? 'Last week' : '';
+  const weekLabel = `Week of ${fmt(sunday, { day: 'numeric', month: 'long', year: 'numeric' })}`;
+
+  const weekNav = `
+    <nav class="week-nav" aria-label="Other weeks">
+      ${prevPlan ? `<a class="btn btn-ghost btn-small" href="#/week/${addDays(sunday, -7)}">‹ ${sunday === addDays(thisSunday, 7) ? 'This week' : 'Previous week'}</a>` : '<span></span>'}
+      ${relative ? '' : '<a class="btn btn-ghost btn-small" href="#/">Today</a>'}
+      ${nextPlan ? `<a class="btn btn-ghost btn-small" href="#/week/${addDays(sunday, 7)}">${sunday === addDays(thisSunday, -7) ? 'This week' : 'Next week'} ›</a>` : '<span></span>'}
+    </nav>`;
+
+  if (!plan) {
+    app.innerHTML = `
+      <div class="page">
+        ${relative ? `<p class="eyebrow">${relative}</p>` : ''}
+        <h1 class="page-title">${weekLabel}</h1>
+        ${weekNav}
+        <section class="today-hero muted-hero"><p>No meal plan for this week yet. Browse <a href="#/recipes">all recipes</a> for ideas.</p></section>
+      </div>`;
+    document.title = `${relative || weekLabel} · Lewis & Hayley's Kitchen`;
+    return;
+  }
+
   const days = plan.days;
   const todayDay = days.find((d) => d.date === today);
-  const first = days[0]?.date, last = days[days.length - 1]?.date;
-
-  let hero;
+  let hero = '';
   if (todayDay) {
     hero = `
       <section class="today-hero" aria-labelledby="today-h">
@@ -97,12 +158,8 @@ function renderHome() {
         ${todayDay.dinner && state.bySlug.has(todayDay.dinner)
           ? `<a class="btn btn-primary btn-block" href="#/cook/${esc(todayDay.dinner)}">▶ Start cooking</a>` : ''}
       </section>`;
-  } else if (first && today < first) {
-    hero = `<section class="today-hero muted-hero"><p>This plan starts on <strong>${fmt(first, { weekday: 'long', day: 'numeric', month: 'long' })}</strong>.</p></section>`;
-  } else if (last && today > last) {
-    hero = `<section class="today-hero muted-hero"><p>This plan finished on <strong>${fmt(last, { weekday: 'long', day: 'numeric', month: 'long' })}</strong>. Time to plan next week! Browse <a href="#/recipes">all recipes</a> for ideas.</p></section>`;
-  } else {
-    hero = '';
+  } else if (sunday === thisSunday) {
+    hero = `<section class="today-hero muted-hero"><p>Nothing planned for today.</p></section>`;
   }
 
   const prep = (plan.prep_notes ?? []).length ? `
@@ -126,20 +183,20 @@ function renderHome() {
       </article>`;
   }).join('');
 
-  const weekLabel = plan.week_of ? `Week of ${fmt(plan.week_of, { day: 'numeric', month: 'long', year: 'numeric' })}` : 'This week';
-
   app.innerHTML = `
     <div class="page">
+      ${relative ? `<p class="eyebrow">${relative}</p>` : ''}
       <h1 class="page-title">${weekLabel}</h1>
       ${hero}
       ${prep}
       <section aria-label="Week plan"><div class="week">${dayCards}</div></section>
+      ${weekNav}
     </div>`;
-  document.title = "This week · Lewis & Hayley's Kitchen";
+  document.title = `${relative || weekLabel} · Lewis & Hayley's Kitchen`;
 }
 
 function plannedDaysFor(slug) {
-  return state.plan.days.filter((d) => d.dinner === slug).map((d) => fmt(d.date, { weekday: 'short' }));
+  return (state.plan?.days ?? []).filter((d) => d.dinner === slug).map((d) => fmt(d.date, { weekday: 'short' }));
 }
 
 function renderCatalogue() {
@@ -248,6 +305,7 @@ function parseRoute() {
   let m;
   if (path === '/' ) return { name: 'home' };
   if (path === '/recipes') return { name: 'recipes' };
+  if ((m = path.match(/^\/week\/(\d{4}-\d{2}-\d{2})$/))) return { name: 'week', date: m[1] };
   if ((m = path.match(/^\/recipe\/([^/]+)$/))) return { name: 'recipe', slug: m[1] };
   if ((m = path.match(/^\/cook\/([^/]+)$/))) return { name: 'cook', slug: m[1] };
   return { name: 'notfound' };
@@ -258,6 +316,7 @@ function route() {
   previousRoute = currentRoute;
   currentRoute = r;
 
+  renderToken++;
   if (r.name === 'home' || r.name === 'recipes') lastListRoute = r.name;
   if (r.name !== 'cook') leaveCook();
   document.querySelectorAll('[data-nav]').forEach((a) => {
@@ -267,7 +326,8 @@ function route() {
   });
 
   switch (r.name) {
-    case 'home': renderHome(); break;
+    case 'home': renderWeek(sundayOf(state.today)).catch(showError); break;
+    case 'week': renderWeek(sundayOf(r.date)).catch(showError); break;
     case 'recipes': renderCatalogue(); break;
     case 'recipe': renderRecipe(r.slug); break;
     case 'cook': {
@@ -287,16 +347,30 @@ function route() {
   if (r.name !== 'cook') window.scrollTo(0, 0);
 }
 
+function showError(err) {
+  app.innerHTML = `<div class="page"><div class="error-box"><h1>Couldn't load the meal plan</h1><p>${esc(err.message)}</p>
+    <p class="small">If you opened index.html straight from your files, run a local server instead (see README).</p></div></div>`;
+}
+
+/** If the page was left open past midnight, move on to the new day (and the new week on Sunday). */
+async function checkNewDay() {
+  if (todayISO() === state.today) return;
+  state.weeks.clear(); // pick up any plan published since the page was opened
+  try { await syncToday(); } catch (err) { showError(err); return; }
+  if (currentRoute?.name !== 'cook') route();
+}
+
 async function start() {
   try {
     await loadData();
   } catch (err) {
-    app.innerHTML = `<div class="page"><div class="error-box"><h1>Couldn't load the meal plan</h1><p>${esc(err.message)}</p>
-      <p class="small">If you opened index.html straight from your files, run a local server instead (see README).</p></div></div>`;
+    showError(err);
     return;
   }
   initTimers(state.bySlug);
   window.addEventListener('hashchange', route);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkNewDay(); });
+  setInterval(checkNewDay, 60 * 1000);
   route();
 }
 

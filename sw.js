@@ -1,6 +1,6 @@
 // Simple offline support: always try the network first (so plan/recipe edits show up
 // straight away), and fall back to the last cached copy when offline.
-const CACHE = 'kitchen-v1';
+const CACHE = 'kitchen-v2';
 const CORE = [
   './',
   'index.html',
@@ -9,7 +9,6 @@ const CORE = [
   'js/shared.js',
   'js/cook-mode.js',
   'data/recipes.json',
-  'data/plan.json',
 ];
 
 self.addEventListener('install', (event) => {
