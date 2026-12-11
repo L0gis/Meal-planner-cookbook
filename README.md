@@ -65,7 +65,7 @@ All the content lives in two files, so you don't need to touch any code.
   "prep_notes": ["Batch-cook reminders, freezer/defrost tips…"],
   "days": [
     { "date": "2026-12-13", "dinner": "beef-lasagne", "dinner_label": null, "lunch": null, "note": null },
-    { "date": "2026-12-14", "dinner": null, "dinner_label": "🍕 Takeaway", "lunch": "Lasagne (leftovers)", "note": "Hayley working" }
+    { "date": "2026-12-14", "dinner": null, "dinner_label": "🍕 Takeaway", "lunch": "Lasagne (leftovers)", "lewis_lunch": "Chicken wrap", "note": "Hayley working" }
   ]
 }
 ```
@@ -73,6 +73,7 @@ All the content lives in two files, so you don't need to touch any code.
 - Dates use the format `YYYY-MM-DD`. Days are shown in date order, normally Sunday to Saturday.
 - `dinner` is a recipe slug, or `null` for a night with no recipe (then `dinner_label` is shown instead).
 - `lunch` is Hayley's work lunch, or `null` on her days off.
+- `lewis_lunch` (optional) is Lewis's lunch, or `null`/left out on days he doesn't need one.
 - If a `dinner` slug isn't in `recipes.json` yet, the card shows a ⚠️ warning so you notice.
 
 Changing `week_of` also resets the ingredient tick boxes for the new week.

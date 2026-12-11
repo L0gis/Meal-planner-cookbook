@@ -73,6 +73,7 @@ function mealCardHTML(day, { big = false } = {}) {
 function dayExtrasHTML(day) {
   let html = '';
   if (day.lunch) html += `<p class="day-line lunch"><span aria-hidden="true">🥡</span> <span><strong>Hayley's lunch:</strong> ${esc(day.lunch)}</span></p>`;
+  if (day.lewis_lunch) html += `<p class="day-line lunch"><span aria-hidden="true">🥪</span> <span><strong>Lewis's lunch:</strong> ${esc(day.lewis_lunch)}</span></p>`;
   if (day.note) html += `<p class="day-line note"><span aria-hidden="true">📝</span> <span>${esc(day.note)}</span></p>`;
   return html;
 }
