@@ -1,17 +1,17 @@
 {
-  "week_of": "2026-12-06",
+  "week_of": "2026-12-13",
   "prep_notes": [
-    "Sunday chilli and Wednesday pasta are double batches: box up 2 portions each for Hayley's lunches.",
-    "Hayley works Mon, Tue, Thu and Fri.",
-    "Put one 400g chicken pack in the freezer after the shop for Friday's fajitas, and defrost it in the fridge from Thursday morning."
+    "Sunday: strip the leftover roast chicken and save half the stuffing for Hayley's Mon & Tue sandwiches.",
+    "Wednesday's pasta bake is a double batch: box up 2 portions for Hayley's Thu & Fri lunches.",
+    "Hayley works Mon, Tue, Thu and Fri. Her fruit each work day: Pink Lady apple, Conference pear and grapes."
   ],
   "days": [
-    { "date": "2026-12-06", "dinner": "chilli-con-carne", "dinner_label": null, "lunch": null, "note": "Make a double batch" },
-    { "date": "2026-12-07", "dinner": "chicken-stir-fry", "dinner_label": null, "lunch": "Chilli (leftovers)", "note": null },
-    { "date": "2026-12-08", "dinner": null, "dinner_label": "🧊 Freezer night", "lunch": "Chilli (leftovers)", "note": null },
-    { "date": "2026-12-09", "dinner": "creamy-chicken-mushroom-pasta", "dinner_label": null, "lunch": null, "note": "Make a double batch. Hayley's day off" },
-    { "date": "2026-12-10", "dinner": "girl-dinner", "dinner_label": null, "lunch": "Creamy chicken pasta (leftovers)", "note": "Lewis out until 9pm. Defrost the fajita chicken this morning" },
-    { "date": "2026-12-11", "dinner": "chicken-fajitas", "dinner_label": null, "lunch": "Creamy chicken pasta (leftovers)", "note": null },
-    { "date": "2026-12-12", "dinner": "gammon-egg-chips", "dinner_label": null, "lunch": null, "note": null }
+    { "date": "2026-12-13", "dinner": "roast-chicken-dinner", "dinner_label": null, "lunch": null, "note": "Save leftover chicken and stuffing" },
+    { "date": "2026-12-14", "dinner": "spaghetti-bolognese", "dinner_label": null, "lunch": "Chicken & stuffing sandwich", "note": null },
+    { "date": "2026-12-15", "dinner": null, "dinner_label": "🧊 Freezer night", "lunch": "Chicken & stuffing sandwich", "note": null },
+    { "date": "2026-12-16", "dinner": "sausage-pasta-bake", "dinner_label": null, "lunch": null, "note": "Make a double batch. Hayley's day off" },
+    { "date": "2026-12-17", "dinner": "meatballs-spaghetti", "dinner_label": null, "lunch": "Sausage pasta bake (leftovers)", "note": null },
+    { "date": "2026-12-18", "dinner": "chicken-stir-fry", "dinner_label": null, "lunch": "Sausage pasta bake (leftovers)", "note": null },
+    { "date": "2026-12-19", "dinner": null, "dinner_label": "🧊 Freezer night / out", "lunch": null, "note": null }
   ]
 }

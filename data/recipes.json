@@ -159,5 +159,312 @@
       { "text": "Plate up the gammon, eggs, chips and beans." }
     ],
     "notes": []
+  },
+  {
+    "slug": "roast-chicken-dinner",
+    "title": "Roast chicken dinner",
+    "emoji": "🍗",
+    "description": "Sunday roast with roast potatoes, carrots, broccoli, stuffing and gravy. Leftover chicken makes Hayley's Mon & Tue sandwiches.",
+    "servings": 2,
+    "time_minutes": 110,
+    "ingredients": [
+      {
+        "item": "Large whole chicken",
+        "qty": "1.7kg"
+      },
+      {
+        "item": "Potatoes, peeled and halved",
+        "qty": "about 800g"
+      },
+      {
+        "item": "Carrots, cut into batons",
+        "qty": "500g"
+      },
+      {
+        "item": "Broccoli, cut into florets",
+        "qty": "about 200g (half the head; the rest goes in Wednesday's pasta bake)"
+      },
+      {
+        "item": "Paxo sage & onion stuffing mix",
+        "qty": "85g pack"
+      },
+      {
+        "item": "Chicken gravy granules",
+        "qty": "4 tsp"
+      },
+      {
+        "item": "Oil",
+        "qty": "2 tbsp"
+      },
+      {
+        "item": "Salt & black pepper",
+        "qty": "to taste"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Heat the oven to 200°C (180°C fan). Take the chicken out of the fridge, remove the packaging and pat it dry. Rub it with 1 tbsp oil, salt and pepper."
+      },
+      {
+        "text": "Put the chicken in a roasting tin and roast for about 1 hour 20 minutes (20 minutes per 500g plus 20 minutes). It's cooked when the juices run clear and there's no pink at the thickest part of the thigh.",
+        "timer_seconds": 4800
+      },
+      {
+        "text": "With about 1 hour left on the chicken, put the potatoes in a pan of salted water. Bring to the boil and parboil for 10 minutes.",
+        "timer_seconds": 600
+      },
+      {
+        "text": "Drain the potatoes and shake them in the pan to rough up the edges. Tip into a tray with 1 tbsp hot oil and roast for about 50 minutes, turning halfway.",
+        "timer_seconds": 3000
+      },
+      {
+        "text": "Make up the whole pack of stuffing following the packet. Roll it into balls and bake for the last 20–25 minutes. Save about half for Hayley's sandwiches.",
+        "timer_seconds": 1500
+      },
+      {
+        "text": "When the chicken is done, lift it onto a board, cover loosely with foil and rest it for 15 minutes.",
+        "timer_seconds": 900
+      },
+      {
+        "text": "While it rests, boil the carrots for 8 minutes, adding the broccoli for the last 4 minutes.",
+        "timer_seconds": 480
+      },
+      {
+        "text": "Make the gravy with the granules and boiling water (add some of the resting juices). Carve and serve."
+      },
+      {
+        "text": "Strip the leftover chicken off the bone and put it in the fridge, with the spare stuffing, within 2 hours. Use it by Tuesday for Hayley's sandwiches and Lewis's wraps."
+      }
+    ],
+    "notes": [
+      "Leftovers: chicken & stuffing sandwiches for Hayley on Mon & Tue, and chicken wraps for Lewis's lunches. Eat the cooked chicken within 2–3 days."
+    ]
+  },
+  {
+    "slug": "spaghetti-bolognese",
+    "title": "Spaghetti bolognese",
+    "emoji": "🍝",
+    "description": "Classic beef & pork bolognese with Mutti tomatoes and mushrooms.",
+    "servings": 2,
+    "time_minutes": 35,
+    "ingredients": [
+      {
+        "item": "Beef & pork mince",
+        "qty": "550g"
+      },
+      {
+        "item": "Onion, finely chopped",
+        "qty": "1"
+      },
+      {
+        "item": "Garlic cloves, crushed",
+        "qty": "2"
+      },
+      {
+        "item": "Carrot, grated",
+        "qty": "1"
+      },
+      {
+        "item": "Closed cup mushrooms, sliced",
+        "qty": "250g"
+      },
+      {
+        "item": "Mutti Polpa chopped tomatoes",
+        "qty": "1 x 400g tin"
+      },
+      {
+        "item": "Beef stock cube (optional)",
+        "qty": "1"
+      },
+      {
+        "item": "Dried mixed herbs",
+        "qty": "1 tsp"
+      },
+      {
+        "item": "Spaghetti",
+        "qty": "200g"
+      },
+      {
+        "item": "Cathedral City cheddar, grated",
+        "qty": "to serve"
+      },
+      {
+        "item": "Oil",
+        "qty": "1 tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Heat the oil in a large pan over a medium-high heat. Brown the mince for 5 minutes, breaking it up.",
+        "timer_seconds": 300
+      },
+      {
+        "text": "Add the onion, garlic, carrot and mushrooms. Cook for 5 minutes until softened.",
+        "timer_seconds": 300
+      },
+      {
+        "text": "Stir in the tomatoes, herbs, crumbled stock cube and half a tin of water. Simmer for 15–20 minutes until thick.",
+        "timer_seconds": 1080
+      },
+      {
+        "text": "Meanwhile, cook the spaghetti in salted boiling water for about 10 minutes (check the packet), then drain.",
+        "timer_seconds": 600
+      },
+      {
+        "text": "Season the sauce and serve over the spaghetti with grated cheese. Box up any leftover sauce for a lunch."
+      }
+    ],
+    "notes": []
+  },
+  {
+    "slug": "sausage-pasta-bake",
+    "title": "Sausage pasta bake",
+    "emoji": "🧀",
+    "description": "Chipolata, tomato and broccoli pasta bake under melted Cathedral City. Double batch, so 2 portions go into Hayley's lunches.",
+    "servings": 4,
+    "time_minutes": 40,
+    "ingredients": [
+      {
+        "item": "The Best pork chipolatas",
+        "qty": "10 (half the 20 pack)"
+      },
+      {
+        "item": "Penne",
+        "qty": "300g"
+      },
+      {
+        "item": "Mutti Polpa chopped tomatoes",
+        "qty": "1 x 400g tin"
+      },
+      {
+        "item": "Passata",
+        "qty": "250g"
+      },
+      {
+        "item": "Onion, chopped",
+        "qty": "1"
+      },
+      {
+        "item": "Garlic cloves, crushed",
+        "qty": "2"
+      },
+      {
+        "item": "Broccoli, small florets",
+        "qty": "the rest of the head (about 175g)"
+      },
+      {
+        "item": "Dried mixed herbs",
+        "qty": "1 tsp"
+      },
+      {
+        "item": "Cathedral City cheddar, grated",
+        "qty": "100g"
+      },
+      {
+        "item": "Oil",
+        "qty": "1 tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Heat the oven to 200°C (180°C fan). Cut each chipolata into 3 pieces."
+      },
+      {
+        "text": "Heat the oil in a large pan and brown the sausage pieces for 6–8 minutes until golden and cooked through.",
+        "timer_seconds": 420
+      },
+      {
+        "text": "Add the onion and garlic and cook for 4 minutes.",
+        "timer_seconds": 240
+      },
+      {
+        "text": "Add the tomatoes, passata and herbs. Simmer for 10 minutes.",
+        "timer_seconds": 600
+      },
+      {
+        "text": "Meanwhile, cook the penne for 2 minutes less than the packet says, adding the broccoli for the last 3 minutes. Drain.",
+        "timer_seconds": 540
+      },
+      {
+        "text": "Mix the pasta and broccoli into the sauce, tip into an ovenproof dish and cover with the cheese."
+      },
+      {
+        "text": "Bake for 15–20 minutes until bubbling and golden.",
+        "timer_seconds": 1080
+      },
+      {
+        "text": "Serve 2 portions. Let the other 2 cool, then put them in tubs in the fridge for Hayley's Thursday and Friday lunches."
+      }
+    ],
+    "notes": [
+      "Double batch: 2 portions for dinner, 2 for Hayley's Thu & Fri lunches.",
+      "Save the other 10 chipolatas for Lewis's sausage sandwich and spares."
+    ]
+  },
+  {
+    "slug": "meatballs-spaghetti",
+    "title": "Meatballs & spaghetti",
+    "emoji": "🍅",
+    "description": "Beef & pork meatballs simmered in a garlicky tomato sauce, served on spaghetti.",
+    "servings": 3,
+    "time_minutes": 30,
+    "ingredients": [
+      {
+        "item": "Beef & pork meatballs",
+        "qty": "624g pack"
+      },
+      {
+        "item": "Mutti Polpa chopped tomatoes",
+        "qty": "1 x 400g tin"
+      },
+      {
+        "item": "Passata",
+        "qty": "250g"
+      },
+      {
+        "item": "Garlic cloves, crushed",
+        "qty": "2"
+      },
+      {
+        "item": "Dried mixed herbs",
+        "qty": "1 tsp"
+      },
+      {
+        "item": "Spaghetti",
+        "qty": "200g"
+      },
+      {
+        "item": "Cathedral City cheddar, grated",
+        "qty": "to serve"
+      },
+      {
+        "item": "Oil",
+        "qty": "1 tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Heat the oil in a large frying pan over a medium-high heat. Brown the meatballs all over for 6–8 minutes.",
+        "timer_seconds": 420
+      },
+      {
+        "text": "Add the garlic and cook for 1 minute.",
+        "timer_seconds": 60
+      },
+      {
+        "text": "Pour in the tomatoes and passata, add the herbs, and simmer for 15 minutes until the meatballs are cooked through.",
+        "timer_seconds": 900
+      },
+      {
+        "text": "Meanwhile, cook the spaghetti for about 10 minutes and drain.",
+        "timer_seconds": 600
+      },
+      {
+        "text": "Serve with the cheese. Box up the leftover meatballs for Lewis's lunch."
+      }
+    ],
+    "notes": [
+      "Makes about 3 portions: dinner for 2, plus 1 lunch for Lewis."
+    ]
   }
 ]
